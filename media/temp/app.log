@@ -1,0 +1,53 @@
+2026-12-29T16:27:09.296Z ERROR unhandled API failure {"detail":"unusable"}
+2026-12-29T16:27:09.970Z ERROR unhandled API failure {"detail":"Failed query: select \"id\", \"batch_id\", \"source_url\", \"platform\", \"platform_label\", \"media_type\", \"title\", \"author\", \"thumbnail\", \"duration_seconds\", \"format_id\", \"output_format\", \"quality\", \"status\", \"phase\", \"progress\", \"downloaded_bytes\", \"total_bytes\", \"speed_bps\", \"eta_seconds\", \"error_message\", \"error_code\", \"file_name\", \"attempt\", \"meta\", \"created_at\", \"updated_at\", \"started_at\", \"completed_at\" from \"download_tasks\" order by \"download_tasks\".\"created_at\" desc limit $1\nparams: 10"}
+2026-12-29T16:27:09.979Z WARN  settings read failed, using defaults {"error":"Failed query: select \"id\", \"value\", \"updated_at\" from \"app_settings\" where \"app_settings\".\"id\" = $1 limit $2\nparams: global,1"}
+2026-12-29T16:27:09.986Z WARN  settings read failed, using defaults {"error":"Failed query: select \"id\", \"value\", \"updated_at\" from \"app_settings\" where \"app_settings\".\"id\" = $1 limit $2\nparams: global,1"}
+2026-12-29T16:27:09.994Z ERROR unhandled API failure {"detail":"Failed query: insert into \"app_settings\" (\"id\", \"value\", \"updated_at\") values ($1, $2, default) on conflict (\"id\") do update set \"value\" = $3, \"updated_at\" = $4\nparams: global,{\"theme\":\"dark\",\"defaultVideoFormat\":\"mp4\",\"defaultAudioFormat\":\"mp3\",\"preferredQuality\":\"best\",\"maxConcurrentDownloads\":6,\"autoClearTemp\":true,\"notifications\":true,\"bandwidthLimitKbps\":0,\"language\":\"en\",\"embedMetadata\":true,\"storageLabel\":\"server storage (media/downloads)\"},{\"theme\":\"dark\",\"defaultVideoFormat\":\"mp4\",\"defaultAudioFormat\":\"mp3\",\"preferredQuality\":\"best\",\"maxConcurrentDownloads\":6,\"autoClearTemp\":true,\"notifications\":true,\"bandwidthLimitKbps\":0,\"language\":\"en\",\"embedMetadata\":true,\"storageLabel\":\"server storage (media/downloads)\"},2026-12-29T16:27:09.987Z"}
+2026-12-29T16:28:38.029Z INFO  1) analysing a real YouTube URL
+2026-12-29T16:28:38.039Z INFO  analysis started {"host":"youtube.com","platform":"youtube"}
+2026-12-29T16:28:41.329Z INFO     title="Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)" author=Rick Astley duration=213s
+2026-12-29T16:28:41.330Z INFO     formats: 21
+2026-12-29T16:28:41.330Z INFO     - video 2160p mp4 240334643 bytes
+2026-12-29T16:28:41.330Z INFO     - video 2160p webm 358608461 bytes
+2026-12-29T16:28:41.330Z INFO     - video 1440p mp4 122168277 bytes
+2026-12-29T16:28:41.330Z INFO     - video 1440p webm 151103346 bytes
+2026-12-29T16:28:41.330Z INFO  2) downloading the best mp4 (yt-dlp + ffmpeg merge)
+2026-12-29T16:28:41.359Z INFO  task queued {"id":"2b468d8a-0e17-4e15-8b72-badd7d9abd33","platform":"youtube","format":"mp4"}
+2026-12-29T16:28:41.363Z INFO    status=queued phase=queued 0% 0/? bytes
+2026-12-29T16:28:41.366Z INFO  task started {"id":"2b468d8a-0e17-4e15-8b72-badd7d9abd33","platform":"youtube"}
+2026-12-29T16:28:44.969Z INFO    status=downloading phase=downloading 22% 53242948/240334643 bytes
+2026-12-29T16:28:46.172Z INFO    status=downloading phase=downloading 46% 110517993/240334643 bytes
+2026-12-29T16:28:47.375Z INFO    status=downloading phase=downloading 89% 212775741/240334643 bytes
+2026-12-29T16:28:48.577Z INFO    status=converting phase=converting 0% 1024/3433755 bytes
+2026-12-29T16:28:49.779Z INFO    status=converting phase=converting 9% 3433755/3433755 bytes
+2026-12-29T16:28:50.981Z INFO    status=converting phase=converting 29% 3433755/3433755 bytes
+2026-12-29T16:28:52.183Z INFO    status=converting phase=converting 50% 3433755/3433755 bytes
+2026-12-29T16:28:53.386Z INFO    status=converting phase=converting 70% 3433755/3433755 bytes
+2026-12-29T16:28:53.940Z INFO  ffmpeg conversion finished {"target":"mp4","seconds":4.897,"size":245601456}
+2026-12-29T16:28:53.980Z INFO  task completed {"id":"2b468d8a-0e17-4e15-8b72-badd7d9abd33","file":"Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster).mp4","size":245601456}
+2026-12-29T16:28:54.589Z INFO    status=completed phase=done 100% 245601456/245601456 bytes
+2026-12-29T16:28:54.589Z INFO  3) extracting audio as mp3
+2026-12-29T16:28:54.592Z INFO  task queued {"id":"48153e0e-d5e9-47c4-896f-159b49298318","platform":"youtube","format":"mp3"}
+2026-12-29T16:28:54.594Z INFO    status=queued phase=queued 0% 0/? bytes
+2026-12-29T16:28:54.596Z INFO  task started {"id":"48153e0e-d5e9-47c4-896f-159b49298318","platform":"youtube"}
+2026-12-29T16:28:58.202Z INFO    status=downloading phase=downloading 23% 55405573/240334643 bytes
+2026-12-29T16:28:59.405Z INFO    status=downloading phase=downloading 46% 111477642/240334643 bytes
+2026-12-29T16:29:00.609Z INFO    status=downloading phase=downloading 90% 215735175/240334643 bytes
+2026-12-29T16:29:01.812Z INFO    status=converting phase=finalizing 100% 243751927/243751927 bytes
+2026-12-29T16:29:03.014Z INFO    status=converting phase=converting 12% 3433755/3433755 bytes
+2026-12-29T16:29:04.217Z INFO    status=converting phase=converting 33% 3433755/3433755 bytes
+2026-12-29T16:29:05.419Z INFO    status=converting phase=converting 57% 3433755/3433755 bytes
+2026-12-29T16:29:06.332Z INFO  ffmpeg conversion finished {"target":"mp3","seconds":4.346,"size":3409677}
+2026-12-29T16:29:06.383Z INFO  task completed {"id":"48153e0e-d5e9-47c4-896f-159b49298318","file":"Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster) (audio).mp3","size":3409677}
+2026-12-29T16:29:06.622Z INFO    status=completed phase=done 100% 3409677/3409677 bytes
+2026-12-29T16:29:06.622Z INFO  4) streaming a direct image file
+2026-12-29T16:29:06.626Z INFO  task queued {"id":"823ef8ed-9de4-4a31-848a-2c10949951f4","platform":"direct","format":"png"}
+2026-12-29T16:29:06.628Z INFO    status=queued phase=queued 0% 0/? bytes
+2026-12-29T16:29:06.630Z INFO  task started {"id":"823ef8ed-9de4-4a31-848a-2c10949951f4","platform":"direct"}
+2026-12-29T16:29:06.753Z WARN  task failed {"id":"823ef8ed-9de4-4a31-848a-2c10949951f4","code":"NETWORK_ERROR","detail":"remote server replied 400"}
+2026-12-29T16:29:07.831Z INFO    status=failed phase=- 0% 0/? bytes
+2026-12-29T16:30:00.741Z INFO  task queued {"id":"30a281e5-0041-4f31-8f85-d48fd36caf88","platform":"direct","format":"png"}
+2026-12-29T16:30:00.746Z INFO  queued queued 0 null 
+2026-12-29T16:30:00.750Z INFO  task started {"id":"30a281e5-0041-4f31-8f85-d48fd36caf88","platform":"direct"}
+2026-12-29T16:30:00.949Z INFO  task completed {"id":"30a281e5-0041-4f31-8f85-d48fd36caf88","file":"Sample photograph.png","size":9525}
+2026-12-29T16:30:01.749Z INFO  completed done 1 Sample photograph.png 
